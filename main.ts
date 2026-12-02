@@ -35,6 +35,16 @@ if (words.length < 1 || words.length > 3) {
     `entry must be 1-3 words, got ${words.length}: ${JSON.stringify(ENTRY)}`,
   );
 }
+// A name means name-words only: letters (an apostrophe or hyphen
+// inside a word is fine), so a digit, punctuation mark or stray
+// symbol can never slip into the judged text unnoticed.
+for (const word of words) {
+  if (!/^[A-Za-z][A-Za-z'-]*$/.test(word)) {
+    throw new Error(
+      `entry words must be letters only, got ${JSON.stringify(word)}`,
+    );
+  }
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
